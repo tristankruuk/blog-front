@@ -1,13 +1,22 @@
+<script setup lang="ts">
+import {
+  NConfigProvider,
+  NLayout,
+  NLayoutContent,
+  NGlobalStyle
+} from 'naive-ui'
+</script>
+
 <template>
-  <div>
-    <nav>
-      <ul>
-        <li><NuxtLink to="/">home</NuxtLink></li>
-        <li><NuxtLink to="/cats">cats</NuxtLink></li>
-        <li><NuxtLink to="/kittens/ruudi">cats</NuxtLink></li>
-      </ul>
-    </nav>
-    <NuxtRouteAnnouncer />
-    <NuxtPage />
-  </div>
+  <NConfigProvider>
+    <NGlobalStyle />
+
+    <NLayout>
+      <Header />
+
+      <NLayoutContent content-style="padding: 24px;">
+        <NuxtPage />
+      </NLayoutContent>
+    </NLayout>
+  </NConfigProvider>
 </template>
